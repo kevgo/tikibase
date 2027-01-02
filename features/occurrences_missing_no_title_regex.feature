@@ -65,6 +65,24 @@ Feature: add occurrence sections without a title regex
     And file "3.md" is unchanged
     And the exit code is 0
 
+  Scenario: regenerating occurrences keeps the existing blank line
+    Given file "1.md" with content:
+      """
+      # One
+
+      ### section
+
+      [Four](four/4.md)
+
+      ### occurrences
+
+      - [One times two](2.md)
+      - [Three](3.md)
+      """
+    When fixing
+    Then file "1.md" is unchanged
+    And the exit code is 0
+
   Scenario: pitstop
     When doing a pitstop
     Then it prints:
