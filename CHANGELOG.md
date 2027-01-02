@@ -2,6 +2,6 @@
 
 ## 0.6.2
 
-Bug Fixes:
+### Bug Fixes
 
 - keep the blank line before occurrences stable across fixes
